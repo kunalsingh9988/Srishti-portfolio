@@ -2206,7 +2206,7 @@ html.host-cursor,html.host-cursor *{cursor:none!important}
     <span class="eyebrow">14 — Creatives</span>
     <div class="sec-head">
       <div>
-        <h2 class="sec-title">Creatives and a LinkedIn banner, from the same file.</h2>
+        <h2 class="sec-title">Creatives and a <a href="https://www.linkedin.com/in/srishti-aggarwal-930b94381/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">LinkedIn</a> banner, from the same file.</h2>
         <p class="lede">Filter, then click any piece to open it full size.</p>
       </div>
       <div class="chips" id="crChips" role="group" aria-label="Filter">
