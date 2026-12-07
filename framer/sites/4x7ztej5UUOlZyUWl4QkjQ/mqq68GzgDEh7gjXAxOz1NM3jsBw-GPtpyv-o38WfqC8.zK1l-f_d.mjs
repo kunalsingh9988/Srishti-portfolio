@@ -202,7 +202,7 @@ ${pe}`}),t.showSideNav&&/*#__PURE__*/ d(`nav`,{className:`side`,"aria-label":`Pa
 .dm-about .ed{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:6px 24px;align-items:start;padding:20px 22px 22px;border-top:1px solid var(--line-2);outline:none}
 .dm-about .ed:first-child{border-top:0;padding-top:4px}
 .dm-about .ed:focus-visible{background:rgba(13,153,255,.05)}
-.dm-about .ed-when{display:flex;align-items:center;gap:8px;padding-top:5px;font-family:var(--font-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dm-about .ed-when{display:flex;align-items:flex-start;gap:8px;min-width:0;padding-top:5px;font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}.dm-about .ed>div{min-width:0}.dm-about .ed-when i{flex-shrink:0;margin-top:6px}
 .dm-about .ed-when i{width:6px;height:6px;border-radius:50%;background:var(--green);animation:dm-ping 2.4s infinite}
 .dm-about .ed h3{font-size:clamp(1.18rem,1.6cqw,1.45rem);font-weight:750;letter-spacing:-.035em;line-height:1.2}
 .dm-about .ed-stat{text-align:right;padding-top:2px}
