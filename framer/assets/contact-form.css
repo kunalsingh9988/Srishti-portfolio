@@ -1,0 +1,15 @@
+
+.srishti-contact-form{box-sizing:border-box;width:100%;margin:0;display:flex;flex-direction:column;gap:10px;padding:20px;background:#f5dda1;color:#111212;font-family:Inter,Arial,sans-serif;text-align:left}
+.srishti-contact-form *{box-sizing:border-box}
+.srishti-contact-form label{font-family:"JetBrains Mono",monospace;font-size:14px;line-height:1.4;font-weight:600;margin-top:4px}
+.srishti-contact-form input:not([type=hidden]),.srishti-contact-form textarea{display:block;width:100%;min-width:0;margin:0 0 7px;padding:11px 12px;background:rgba(255,255,255,.38);color:#111212;border:1px solid rgba(17,18,18,.28);border-radius:0;font:15px/1.5 Inter,Arial,sans-serif;box-shadow:none}
+.srishti-contact-form input::placeholder,.srishti-contact-form textarea::placeholder{color:#565044;opacity:1}
+.srishti-contact-form textarea{resize:vertical;min-height:110px}
+.srishti-contact-form input:focus-visible,.srishti-contact-form textarea:focus-visible,.srishti-contact-form button:focus-visible{outline:2px solid #111212;outline-offset:3px}
+.srishti-contact-form button{align-self:flex-start;display:flex;align-items:center;gap:18px;background:#111212;color:#fff;border:1px solid #111212;border-radius:0;padding:11px 15px;font:500 14px/1.3 "JetBrains Mono",monospace;text-transform:uppercase;cursor:pointer;transition:transform .18s ease,background .18s ease}
+.srishti-contact-form button:hover{background:#303030;transform:translateY(-2px)}
+.srishti-contact-form button:disabled{opacity:.65;cursor:wait;transform:none}
+.srishti-contact-form .contact-honey{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.srishti-contact-form .contact-form-status{margin:5px 0 0;font:14px/1.5 Inter,Arial,sans-serif;overflow-wrap:anywhere}
+.srishti-contact-form .contact-form-status[data-state=error]{color:#8c1d18}
+@media(prefers-reduced-motion:reduce){.srishti-contact-form button{transition:none}}
