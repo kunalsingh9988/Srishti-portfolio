@@ -13,3 +13,10 @@
 .srishti-contact-form .contact-form-status{margin:5px 0 0;font:14px/1.5 Inter,Arial,sans-serif;overflow-wrap:anywhere}
 .srishti-contact-form .contact-form-status[data-state=error]{color:#8c1d18}
 @media(prefers-reduced-motion:reduce){.srishti-contact-form button{transition:none}}
+
+/* Let the contact section grow with its form and keep the footer in normal flow. */
+html:has(.srishti-contact-form),body:has(.srishti-contact-form){height:auto!important;overflow-y:auto!important;overflow-x:clip}
+.framer-rS5yS .framer-18s9aw8{height:auto!important;min-height:calc(100svh - 48px);padding-bottom:48px!important}
+.framer-rS5yS .framer-2g48jk{flex:none!important}
+.framer-rS5yS .framer-15ncfh8{height:auto!important;flex:none!important;margin-top:8px}
+@media(min-width:810px){.framer-rS5yS .framer-1t8lw4v-container{max-width:438px!important}}
