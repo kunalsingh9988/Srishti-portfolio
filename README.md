@@ -20,8 +20,8 @@ Note: this is an unofficial replica for portfolio/demo purposes. All content, im
 
 ## Contact form
 
-The Contact page uses FormSubmit to route the name, email address, and message to `srishtiaggarwal170@gmail.com`. The sender email is also supplied as Reply-To.
+The Contact page uses Web3Forms with the inbox owner's supplied public form Access Key. Name, sender email, and message are sent to the inbox associated with that key, configured for `srishtiaggarwal170@gmail.com`. The sender email is also supplied as Reply-To.
 
-The inbox owner must click the one-time FormSubmit activation link before email delivery starts. After activation, submit a test from the live Contact page and confirm it arrives. The browser shows an accepted-submission message only after the service accepts the request; this is not an inbox-delivery receipt. Failed submissions keep the entered values and offer the direct email address.
+The browser shows confirmation only after Web3Forms accepts the submission. Failed requests preserve the entered message and provide the direct email address. Client validation and a honeypot field are included.
 
-Form markup is mirrored in `contact/index.html` and the contact page module under `framer/sites/`. Shared form styles and submission behavior are in `framer/assets/contact-form.css` and `framer/assets/contact-form.js`.
+Form markup is mirrored in `contact/index.html` and the contact page module under `framer/sites/`. Shared form styles and submission behavior are in `framer/assets/contact-form.css` and `framer/assets/contact-form.js`. The public form key is intended for client-side use; it does not grant inbox access.

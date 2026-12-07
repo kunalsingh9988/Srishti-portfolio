@@ -8,7 +8,7 @@ export function mountContactForm(form) {
     event.preventDefault();
     if (pending || !form.reportValidity()) return;
     const values = new FormData(form);
-    if (values.get('_honey')) return;
+    if (values.get('botcheck')) return;
     pending = true;
     button.disabled = true;
     button.textContent = 'Sending...';
@@ -18,9 +18,9 @@ export function mountContactForm(form) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {
-      const response = await fetch('https://formsubmit.co/ajax/srishtiaggarwal170@gmail.com', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-        body: JSON.stringify({...Object.fromEntries(values), _replyto: values.get('email')}), signal: controller.signal
+        body: JSON.stringify({...Object.fromEntries(values), replyto: values.get('email'), botcheck: false}), signal: controller.signal
       });
       const result = await response.json();
       if (!response.ok || ![true, 'true'].includes(result.success)) throw new Error('Submission was not accepted');
