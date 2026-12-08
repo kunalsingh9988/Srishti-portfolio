@@ -1664,3 +1664,9 @@ body{margin:0;padding-top:48px}.case-nav{position:fixed;top:0;left:0;right:0;hei
 .sim-frame>.project-preview{border:0;border-radius:16px;box-shadow:none;overflow:hidden}
 .sim-frame>.project-preview img{display:block;width:100%;border-radius:inherit}
 @media(max-width:760px){.enter .phone.desktop-preview{max-width:100%}.desktop-preview .browser-chrome{height:26px}.enter:has(.desktop-preview) .enter-note{margin-top:16px}}
+
+/* Anchor the annotation cards to the desktop frame. */
+.desktop-preview-stage{position:relative;width:100%;max-width:640px;margin:24px 0 40px;isolation:isolate}
+.enter .desktop-preview-stage .enter-note{position:absolute;left:-14px;bottom:-24px;margin:0;z-index:6;align-self:auto}
+.enter .desktop-preview-stage .enter-ticket{display:block;position:absolute;right:-8px;top:-20px;bottom:auto;z-index:6;transform-origin:top right}
+@media(max-width:760px){.desktop-preview-stage{margin:22px 0 32px}.enter .desktop-preview-stage .enter-note{--w:140px!important;left:-4px;bottom:-22px;padding:12px}.enter .desktop-preview-stage .enter-note p{font-size:15px;line-height:1.25}.enter .desktop-preview-stage .enter-ticket{right:-4px;top:-16px}.desktop-preview-stage .tkt{width:140px;padding:12px;font-size:9px}.desktop-preview-stage .tkt b{font-size:18px}}
