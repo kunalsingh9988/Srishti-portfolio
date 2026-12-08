@@ -26,3 +26,17 @@ document.addEventListener('click',event=>{
  index=Number(button.dataset.appScreen);if(!screens[index])return;
  returnFocus=button;ensureDialog();render();dialog.showModal();
 });
+
+// Add full-design previews to the original animated mockups without changing their layout.
+function markMockups(){
+ document.querySelectorAll('main img[src^="/framer/assets/app-interfaces/"]').forEach(image=>{
+  const mockup=image.closest('.framer-gHccB,.framer-r9imU');if(!mockup)return;
+  const path=new URL(image.src,location.href).pathname,index=screens.findIndex(screen=>screen.src===path);if(index<0)return;
+  mockup.dataset.appScreen=String(index);mockup.setAttribute('role','button');mockup.tabIndex=0;
+  mockup.setAttribute('aria-label','Open full design: '+(screens[index].app==='aurora'?'Aurora':'Smart Switch')+' — '+screens[index].title);
+ });
+}
+let pending=false;
+new MutationObserver(()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;markMockups();});}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+markMockups();
+document.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches('main [data-app-screen]')){event.preventDefault();event.target.click();}});
