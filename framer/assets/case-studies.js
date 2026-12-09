@@ -13,6 +13,10 @@ export function initCaseStudies(){
 
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  if(!reduced.matches){
+  if(matchMedia('(hover: hover) and (pointer: fine)').matches)for(const card of page.querySelectorAll('.cs-study-card')){
+   let frame;card.addEventListener('pointermove',e=>{if(reduced.matches)return;cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1600px) rotateX(${-y*1.8}deg) rotateY(${x*1.8}deg)`;});});
+   card.addEventListener('pointerleave',()=>{cancelAnimationFrame(frame);card.style.transform='';});
+  }
   const entrance=[...page.querySelectorAll('.cs-collection-top,.cs-reader-top,.cs-index-intro h1,.cs-index-copy,.cs-reader-intro>div,.cs-study-jumps')];
   entrance.forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'translateY(0)'}],{duration:850,delay:i*85,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
   const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;observer.unobserve(entry.target);if(reduced.matches)continue;entry.target.animate([{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'translateY(0)'}],{duration:900,easing:'cubic-bezier(.16,1,.3,1)'});}},{threshold:0,rootMargin:'0px 0px -35px 0px'});
